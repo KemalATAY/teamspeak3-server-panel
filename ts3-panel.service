@@ -1,0 +1,27 @@
+[Unit]
+Description=AKA TS3 Control Panel and Modular Bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ts3panel
+Group=ts3panel
+WorkingDirectory=/opt/ts3-panel/current
+ExecStart=/opt/ts3-panel/current/.venv/bin/python -B /opt/ts3-panel/current/app.py run
+Restart=on-failure
+RestartSec=8
+TimeoutStopSec=20
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ts3-panel
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+LockPersonality=true
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

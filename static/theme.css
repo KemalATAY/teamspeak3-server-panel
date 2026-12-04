@@ -1,0 +1,49 @@
+:root{color-scheme:light}
+.theme-picker{position:relative;flex:none;z-index:25;color:var(--ink)}
+.theme-picker summary{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer;list-style:none;font:22px/1 system-ui}
+.theme-picker summary::-webkit-details-marker{display:none}
+.theme-picker summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.theme-options{position:absolute;right:0;top:calc(100% + 7px);min-width:148px;padding:5px;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 25px #0003}
+.theme-options button{display:flex;align-items:center;gap:9px;width:100%;border:0;text-align:left;background:transparent;color:var(--ink)}
+.theme-options button span{width:18px;text-align:center}
+.theme-options button[aria-pressed=true]{color:var(--ink);background:var(--accent-bg)}
+.theme-options button[aria-pressed=true]::after{content:"✓";margin-left:auto}
+.login-page>.theme-picker{position:absolute;top:16px;right:16px}
+@media(max-width:650px){.header-right{gap:8px}.theme-picker summary{width:36px;height:36px}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#15191f;--paper:#20262e;--ink:#edf0f5;--muted:#b5c0ce;--line:#3b4553;--accent:#f59a73;--accent-bg:#493128;--green:#81d4ad;--green-bg:#213b32;--sidebar:#14191f;--shadow:0 3px 15px #0002;--raised:#29323d}
+[data-theme=dark] :is(.topbar,.stat,.card,.login-card,dialog){background:var(--paper);color:var(--ink)}
+[data-theme=dark] button{background:var(--raised)}
+[data-theme=dark] button:hover{background:#36424f}
+[data-theme=dark] :is(.secondary,.icon-button,.text-link,.theme-options button){background:transparent}
+[data-theme=dark] .theme-options button[aria-pressed=true],[data-theme=dark] .theme-options button:hover{background:var(--accent-bg)}
+[data-theme=dark] .primary{background:var(--accent);color:#251a15}
+[data-theme=dark] .primary:hover{background:#ffaf8f}
+[data-theme=dark] :is(label,.field-label,.date-label strong,.breadcrumb strong,.info-row strong,.feed-text,.login-card .brand){color:var(--ink)}
+[data-theme=dark] :is(.breadcrumb,.breadcrumb span,.version,.stat-value small,.stat-note,.module-state,.feed-time,.feed-kind,.hint,footer,.login-foot,.nav-label){color:var(--muted)}
+[data-theme=dark] :is(input:not([type=checkbox]),select,textarea){color:var(--ink);background:#181e25;border-color:var(--line)}
+[data-theme=dark] ::placeholder{color:#98a4b4}
+[data-theme=dark] :is(.module-row,.info-row,.voice-people,td,th){border-color:var(--line)}
+[data-theme=dark] :is(.save-bar,.repeat-row,th){background:#1c222a}
+[data-theme=dark] th{color:var(--muted)}
+[data-theme=dark] :is(.stat-icon,.module-symbol,.queue-number,.pill.gray){background:var(--raised);color:var(--muted)}
+[data-theme=dark] .stat-icon.orange{background:var(--accent-bg);color:var(--accent)}
+[data-theme=dark] .clan-avatar{background:#3c3551;color:#d7c3f4}
+[data-theme=dark] .switch input:not(:checked)+span{background:#55606f}
+[data-theme=dark] :is(.notice,.demo-badge){background:#3c3023;color:#f2cf9d;border-color:#665139}
+[data-theme=dark] .error{background:#452c2d;color:#ffc0b9;border-color:#754648}
+[data-theme=dark] .danger{color:#ffb1a9}
+[data-theme=dark] .release-box{background:var(--green-bg);border-color:#395844}
+[data-theme=dark] :is(.release-box,.release-box strong,.stat-note.green){color:var(--green)}
+[data-theme=dark] .login-page{background:radial-gradient(ellipse at 80% 0,#322b28,transparent 55%),var(--bg)}
+
+.entry-banners { margin-top: 1.25rem }
+.entry-rule { display: flex; align-items: center; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line, #7775) }
+.entry-rule img { width: min(23%, 155px); aspect-ratio: 921/236; object-fit: contain; background: #08090b; border-radius: .3rem }
+.entry-rule small { display: block; margin-top: .25rem }
+.entry-actions { margin-left: auto; display: flex; gap: .35rem }
+.entry-form { display: grid; gap: .85rem; margin-top: 1rem }
+.entry-form [hidden] { display: none }
+.entry-fields { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem }
+.entry-form textarea { width: 100%; resize: vertical }
+.entry-form [data-poke-settings], .entry-form [data-audio-settings] { padding-left: 1rem; border-left: 2px solid var(--line, #7775) }
+@media (max-width: 620px) { .entry-fields { grid-template-columns: 1fr } .entry-rule { flex-wrap: wrap } .entry-actions { margin-left: 0 } }

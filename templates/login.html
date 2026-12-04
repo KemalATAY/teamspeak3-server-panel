@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giriş · AKA TS3</title><script src="/static/theme.js"></script><link rel="stylesheet" href="/static/style.css"><link rel="stylesheet" href="/static/theme.css"></head>
+<body class="login-page">{% include "theme.html" %}<main class="login-card"><div class="brand"><span class="brand-mark">A</span><span>AKA<small>TEAMSPEAK KONTROL</small></span></div>
+<div class="eyebrow">SUNUCU YÖNETİMİ</div><h1>Tekrar hoş geldin.</h1><p class="muted">Sunucunu yönetmek için panel şifreni gir.</p>
+{% if demo %}<p class="notice">Önizleme · TeamSpeak sunucusuna bağlı değildir.</p>{% endif %}
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><label for="password">Panel şifresi</label>
+<input id="password" name="password" type="password" autocomplete="current-password" required maxlength="200" autofocus>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<button class="primary wide" type="submit">Panele giriş yap</button></form><p class="login-foot">Sunucun. Kuralların. Kontrolün.</p></main></body></html>

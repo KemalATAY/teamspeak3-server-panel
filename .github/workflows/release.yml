@@ -1,0 +1,80 @@
+name: Test, build and publish
+on:
+  push:
+    branches: [main]
+    paths:
+      - VERSION
+      - .github/workflows/release.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: community-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt cryptography playwright
+      - run: python -m unittest discover -s tests
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/gallery.py
+      - name: Build both release packages and offline previews
+        run: |
+          mkdir release-dist
+          version=$(cat VERSION)
+          for lang in en tr; do
+            python tools/build.py --lang "$lang" --zip "release-dist/ts3-panel-$version-$lang.zip"
+            python tools/demo.py --lang "$lang" --out "release-dist/demo-$lang.html"
+          done
+          (cd release-dist && sha256sum ts3-panel-*.zip > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: community-release
+          path: |
+            release-dist/
+            docs/screenshots/*.png
+  audio:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Build the corresponding Linux source
+        run: |
+          unzip -q audio/source.zip -d "$RUNNER_TEMP/voice-source"
+          dotnet publish "$RUNNER_TEMP/voice-source/TS3AudioBot/TS3AudioBot/TS3AudioBot.csproj" -c Release -f net10.0 -r linux-x64 --self-contained true -p:PublishSingleFile=true -o "$RUNNER_TEMP/voice-bin"
+          test -x "$RUNNER_TEMP/voice-bin/TS3AudioBot"
+  publish:
+    runs-on: ubuntu-24.04
+    needs: [verify, audio]
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: community-release
+      - name: Publish images and versioned downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add docs/screenshots/*.png
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh bilingual screenshots from the offline demo"
+            git push origin HEAD:main
+          fi
+          version=$(cat VERSION)
+          if ! gh release view "v$version" >/dev/null 2>&1; then
+            gh release create "v$version" release-dist/* --target "$(git rev-parse HEAD)" --title "AKA TeamSpeak 3 Panel $version · English / Türkçe" --notes-file RELEASE_NOTES.txt
+          fi

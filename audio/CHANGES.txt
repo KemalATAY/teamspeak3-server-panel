@@ -1,0 +1,15 @@
+AKA Panel audio integration / TS3AudioBot OSL-3.0
+
+Upstream: https://github.com/Splamy/TS3AudioBot
+Commit: 142e4e2fab19f75b8bd00068134992263b6f0c1c
+Changes: .NET 10 build; per-request X-AKA-Key gate; private message bridge for aka_
+bot templates; avatar/cover image processing disabled and ImageSharp removed;
+Microsoft.AspNetCore.WebUtilities pinned to patched version 2.3.14.
+No runtime credentials, identities, or user data are included.
+Build: dotnet publish TS3AudioBot -c Release -f net10.0 -r linux-x64
+       --self-contained true -p:PublishSingleFile=true
+The TSLib/Declarations submodule source is included. Get dependencies from NuGet.
+The modified source is supplied here in full and is also served at the panel's
+/music-source.zip endpoint after installation. Original licenses apply.
+
+Community Linux distribution: the standalone upstream web interface and Windows Opus binaries are omitted. Linux uses the system libopus. The csproj omits Windows copy rules.

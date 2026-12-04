@@ -1,0 +1,25 @@
+[Unit]
+Description=AKA signed update controller
+After=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=ts3panel
+WorkingDirectory=/opt/ts3-panel/updater
+ExecStart=/usr/bin/python3 -B /opt/ts3-panel/updater/update_agent.py
+Restart=on-failure
+RestartSec=3
+RuntimeDirectory=ts3-panel-updater
+RuntimeDirectoryMode=0750
+UMask=0077
+NoNewPrivileges=true
+ProtectHome=read-only
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/ts3-panel /etc/ts3-panel /var/lib/ts3-panel /var/lib/ts3-panel-updater /var/backups/ts3-panel /run/ts3-panel-updater /run/lock
+ReadWritePaths=/etc/systemd/system/ts3-panel.service /etc/systemd/system/ts3-panel-updater.service
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

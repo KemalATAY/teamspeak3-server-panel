@@ -1,0 +1,29 @@
+[Unit]
+Description=AKA Panel Voice and Music Engine
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ts3audio
+Group=ts3audio
+WorkingDirectory=/var/lib/ts3-audio
+EnvironmentFile=/etc/ts3-panel/music.env
+Environment=DOTNET_BUNDLE_EXTRACT_BASE_DIR=/var/lib/ts3-audio/.net
+Environment=DENO_NO_UPDATE_CHECK=1
+ExecStart=/opt/ts3-panel/audio/current/TS3AudioBot --non-interactive --stats-disabled -c /var/lib/ts3-audio/ts3audiobot.toml
+Restart=on-failure
+RestartSec=8
+TimeoutStopSec=20
+UMask=0007
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ts3-audio
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+LockPersonality=true
+
+[Install]
+WantedBy=multi-user.target
