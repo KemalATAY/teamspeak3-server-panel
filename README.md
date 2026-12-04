@@ -4,9 +4,9 @@
 
 A self-hosted control panel for a TeamSpeak 3 community. Give each clan its own rooms, keep radio bots on air, let guests open a personal room and greet returning members by name. The panel combines a web dashboard, a ServerQuery worker and an optional native voice engine. A basic installation can run without the voice engine.
 
-[Install on Ubuntu](docs/INSTALL.md) · [Operator guide](docs/GUIDE.md) · [Usage statistics](docs/STATISTICS.md) · [Download a release](https://github.com/KemalATAY/teamspeak3-server-panel/releases)
+[Install on Ubuntu](docs/INSTALL.md) · [Operator guide](docs/GUIDE.md) · [Usage statistics](docs/STATISTICS.md) · [Download a release](https://github.com/KemalATAY/teamspeak3-server-panel/releases) · [Standalone download counter](https://github.com/KemalATAY/teamspeak3-server-panel/raw/refs/heads/main/docs/downloads.html)
 
-![English dashboard showing module status, clan routing and the support queue](docs/screenshots/dashboard-en.png)
+[![English dashboard showing module status, clan routing and the support queue](docs/screenshots/dashboard-en.png)](docs/screenshots/dashboard-en.png)
 
 ## What you can run
 
@@ -49,11 +49,13 @@ Open `http://127.0.0.1:8098`. Choose **Bot connection** before enabling native b
 
 ## A look inside
 
+[Open all 12 screenshots](docs/GALLERY.md) · [Download the English offline demo](https://github.com/KemalATAY/teamspeak3-server-panel/releases/latest/download/demo-en.html). Click any preview for the full-size image.
+
 | | |
 | --- | --- |
-| ![English music bot controls](docs/screenshots/music-en.png) | ![English personal entry banner editor](docs/screenshots/banner-en.png) |
+| [![English music bot controls](docs/screenshots/thumb-music-en.png)](docs/screenshots/music-en.png) | [![English personal entry banner editor](docs/screenshots/thumb-banner-en.png)](docs/screenshots/banner-en.png) |
 | **Music bots** · Set the home room, control groups and queue. | **Server banner** · Manage the permanent artwork and timed greetings. |
-| ![Turkish dashboard](docs/screenshots/dashboard-tr.png) | ![Turkish bot connection settings](docs/screenshots/connection-tr.png) |
+| [![Turkish dashboard](docs/screenshots/thumb-dashboard-tr.png)](docs/screenshots/dashboard-tr.png) | [![Turkish bot connection settings](docs/screenshots/thumb-connection-tr.png)](docs/screenshots/connection-tr.png) |
 | **Türkçe panel** · The same dashboard in Turkish. | **Bot bağlantısı** · Configure the real voice server separately from Query. |
 
 All gallery images use fictitious data. To produce the same read-only preview from your checkout, see the [demo instructions](docs/GUIDE.md#offline-demo).

@@ -4,6 +4,8 @@
 
 **Community statistics** is inside the authenticated panel. The download card reads the public GitHub Releases API on demand and caches the answer for one hour. It totals the English and Turkish release ZIP assets. A person who downloads twice contributes two downloads. Git clones and GitHub’s generated source archives do not enter this count. [GitHub release asset API](https://docs.github.com/en/rest/releases/assets)
 
+Download and open the [standalone counter](https://github.com/KemalATAY/teamspeak3-server-panel/raw/refs/heads/main/docs/downloads.html) to see current package totals without installing or updating any panel. It queries only GitHub’s public API.
+
 ## What is sent
 
 Sharing is off on a fresh install. A registry must be configured and the local operator must enable sharing in the panel. The screen shows the recipient HTTPS origin first. The client creates a random installation token and reports the panel version roughly once a day. The operator may separately enter a public TS3 **voice** hostname or IP and port. The field is empty by default. The application sends no visitor listings, nicknames, Query credentials, management addresses or remote commands.

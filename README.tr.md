@@ -4,9 +4,9 @@
 
 Kendi sunucuna kurabileceğin bir TS3 yönetim paneli. Klan üyelerini girişte odalarına yönlendir, müzik ve radyo botlarını yönet, misafirlere kişisel oda aç ve seçtiğin kişileri banner veya sesli anonsla karşıla. Web paneli, ServerQuery botu ve isteğe bağlı ses motoru birlikte çalışır. Ses motorunu kurmadan oda, saat ve destek özelliklerini kullanabilirsin.
 
-[Ubuntu kurulum rehberi](docs/KURULUM.md) · [Panel kullanım kılavuzu](docs/KILAVUZ.md) · [İstatistiklerin işleyişi](docs/ISTATISTIK.md) · [Sürümler ve indirmeler](https://github.com/KemalATAY/teamspeak3-server-panel/releases)
+[Ubuntu kurulum rehberi](docs/KURULUM.md) · [Panel kullanım kılavuzu](docs/KILAVUZ.md) · [İstatistiklerin işleyişi](docs/ISTATISTIK.md) · [Sürümler ve indirmeler](https://github.com/KemalATAY/teamspeak3-server-panel/releases) · [Kurulumsuz indirme sayacı](https://github.com/KemalATAY/teamspeak3-server-panel/raw/refs/heads/main/docs/downloads.html)
 
-![Örnek sunucuda Türkçe panel, klan yönlendirmeleri ve destek sırası](docs/screenshots/dashboard-tr.png)
+[![Örnek sunucuda Türkçe panel, klan yönlendirmeleri ve destek sırası](docs/screenshots/dashboard-tr.png)](docs/screenshots/dashboard-tr.png)
 
 ## Neler yapabilirsin?
 
@@ -49,11 +49,13 @@ Tarayıcıda `http://127.0.0.1:8098` adresini aç. Ses botlarını açmadan önc
 
 ## Panelden görüntüler
 
+[12 ekran görüntüsünün tamamını aç](docs/GALLERY.md) · [Türkçe çevrimdışı demoyu indir](https://github.com/KemalATAY/teamspeak3-server-panel/releases/latest/download/demo-tr.html). Her küçük görsele tıklayıp tam boy açabilirsin.
+
 | | |
 | --- | --- |
-| ![Türkçe bot bağlantı ekranı](docs/screenshots/connection-tr.png) | ![İngilizce müzik botları ekranı](docs/screenshots/music-en.png) |
+| [![Türkçe bot bağlantı ekranı](docs/screenshots/thumb-connection-tr.png)](docs/screenshots/connection-tr.png) | [![İngilizce müzik botları ekranı](docs/screenshots/thumb-music-en.png)](docs/screenshots/music-en.png) |
 | **Bot bağlantısı** · Ses adresi, UDP portu ve bot durumları. | **Music bots** · Oda, grup izinleri ve çalma sırası. |
-| ![Kişiye özel giriş bannerı yönetimi](docs/screenshots/banner-en.png) | ![İngilizce genel bakış](docs/screenshots/dashboard-en.png) |
+| [![Kişiye özel giriş bannerı yönetimi](docs/screenshots/thumb-banner-en.png)](docs/screenshots/banner-en.png) | [![İngilizce genel bakış](docs/screenshots/thumb-dashboard-en.png)](docs/screenshots/dashboard-en.png) |
 | **Server banner** · Ana görsel ve kişiye özel karşılamalar. | **Overview** · Panelin İngilizce görünümü. |
 
 Görüntülerdeki kişiler, gruplar ve odalar örnek veridir. [Çevrimdışı demoyu](docs/KILAVUZ.md#çevrimdışı-demo) kendi bilgisayarında da açabilirsin.
