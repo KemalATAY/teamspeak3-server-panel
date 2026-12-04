@@ -33,7 +33,7 @@
 
 ## Commands inside TeamSpeak
 
-Send commands in a **private message** to the relevant bot. Both editions accept these command spellings. Control groups affect music and bot calls separately from permission to create personal rooms.
+Send commands in a **private message** to the relevant bot. Both editions accept English and Turkish commands. Use `!help`, `!room`, `!room name Study Room`, `!room password secret`, `!support`, `!radio`, `!queue`, `!come`, `!home` and `!say` as English aliases. Control groups affect music and bot calls separately from permission to create personal rooms.
 
 | Message | Result |
 | --- | --- |

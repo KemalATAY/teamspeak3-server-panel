@@ -1,7 +1,7 @@
-AKA TeamSpeak 3 Server Panel 1.3.3 · Community edition
+AKA TeamSpeak 3 Server Panel 1.3.4 · Community edition
 
-English and Turkish installation packages include the panel, all fourteen automation modules and the corresponding Linux audio engine source. Choose the ZIP ending in -en or -tr, extract it and run sudo bash kur.sh. The optional voice service builds from source. The two HTML files open an offline sample panel. SHA256SUMS lists the release ZIP checksums.
+English and Turkish installation packages include the panel, all fourteen automation modules and the corresponding Linux audio engine source. Includes English chat aliases and a twelve-screen gallery with full-size images and thumbnails. Choose the ZIP ending in -en or -tr, extract it and run sudo bash kur.sh. The optional voice service builds from source. The two HTML files open an offline sample panel. SHA256SUMS lists the release ZIP checksums.
 
-Türkçe ve İngilizce kurulum paketlerinde panel, on dört otomasyon modülü ve Linux ses motorunun derlenebilir kaynağı bulunur. -tr veya -en ile biten ZIP’i boş klasöre çıkarıp sudo bash kur.sh çalıştırın. İsteğe bağlı ses servisi kaynaktan derlenir. HTML dosyaları çevrimdışı örnek paneli açar. ZIP dosyalarının özeti SHA256SUMS içindedir.
+Türkçe ve İngilizce kurulum paketlerinde panel, on dört otomasyon modülü ve Linux ses motorunun derlenebilir kaynağı bulunur. İngilizce özel mesaj komutlarıyla birlikte her dilde altı menünün küçük ve tam boy görüntüleri eklendi. -tr veya -en ile biten ZIP’i boş klasöre çıkarıp sudo bash kur.sh çalıştırın. İsteğe bağlı ses servisi kaynaktan derlenir. HTML dosyaları çevrimdışı örnek paneli açar. ZIP dosyalarının özeti SHA256SUMS içindedir.
 
 Support / Destek: kemalatay1@gmail.com

@@ -33,7 +33,7 @@
 
 ## TeamSpeak özel mesaj komutları
 
-Komutu ilgili botun **özel mesajına** yaz. Müzik ve çağırma izni, kişisel oda oluşturma izninden ayrı ayarlanır.
+Komutu ilgili botun **özel mesajına** yaz. İki sürümde de İngilizce `!help`, `!room`, `!support`, `!radio`, `!queue`, `!come`, `!home` ve `!say` karşılıkları çalışır. Müzik ve çağırma izni, kişisel oda oluşturma izninden ayrı ayarlanır.
 
 | Komut | Sonucu |
 | --- | --- |

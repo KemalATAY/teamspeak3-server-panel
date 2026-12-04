@@ -53,6 +53,16 @@ def build(language, directory, with_audio=True):
         data = (ROOT/name).read_bytes()
         if translate and Path(name).suffix in {'.py','.js','.html','.sh','.txt'} and not name.startswith('audio/') and name != 'static/community.js':
             source = data.decode('utf-8')
+            # Python joins adjacent string literals before evaluating a module. Translate the
+            # full message so markup, command examples and placeholders stay together.
+            if name in {'ts3panel/modules/helper.py','ts3panel/modules/welcome.py','ts3panel/music_worker.py'}:
+                lines=source.splitlines(keepends=True)
+                for item in reversed(ast.parse(source).body):
+                    if (isinstance(item,ast.Assign) and isinstance(item.value,ast.Constant)
+                            and isinstance(item.value.value,str) and item.end_lineno>item.lineno):
+                        label=item.targets[0].id
+                        lines[item.lineno-1:item.end_lineno]=[label+' = '+repr(translate(item.value.value))+'\n']
+                source=''.join(lines)
             source = translate(source)
             if name.startswith('templates/'):
                 source = source.replace('lang="tr"', 'lang="en"')

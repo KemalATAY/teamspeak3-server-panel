@@ -14,6 +14,12 @@ class CommunityTests(unittest.TestCase):
         self.reader=secrets.token_hex(32)
         self.client=create_app(str(Path(self.tmp.name)/'registry.sqlite'),self.reader).test_client()
         self.store=Store(Path(self.tmp.name)/'panel.db')
+    def test_english_command_alias_keeps_custom_text(self):
+        from ts3panel.engine import chat_command
+        self.assertEqual('!oda ad My Room',chat_command('!room name My Room'))
+        self.assertEqual('!seslendir Say !home now',chat_command('!say Say !home now'))
+        self.assertEqual('!sira',chat_command('!queue'))
+
     def test_private_reader_and_voluntary_address(self):
         writer=secrets.token_hex(32)
         def auth(t):return {'Authorization':'Bearer '+t}

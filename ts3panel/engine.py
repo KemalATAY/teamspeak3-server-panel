@@ -9,6 +9,22 @@ from .query import Query, QueryError
 from .legacy_clock import select_server, FatalError
 
 
+def chat_command(message):
+    words=message.strip().split(None,1)
+    if not words:
+        return ''
+    aliases={'!room':'!oda','!support':'!destek','!help':'!yardim','!come':'!gel',
+             '!home':'!git','!say':'!seslendir','!radio':'!radyo','!queue':'!sira'}
+    command=aliases.get(words[0].casefold(),words[0])
+    if len(words)==1:
+        return command
+    argument=words[1]
+    if command.casefold()=='!oda':
+        operation,separator,rest=argument.partition(' ')
+        argument={'name':'ad','password':'sifre'}.get(operation.casefold(),operation)+separator+rest
+    return command+' '+argument
+
+
 class Context:
     def __init__(self, engine, query, clients, channels, now, first=False):
         self.engine, self.query, self.store, self.config = engine, query, engine.store, engine.config
@@ -230,7 +246,7 @@ class Engine:
                     continue
                 client = next((c for c in ctx.clients.values() if str(c['clid']) == row.get('invokerid')
                                and c['uid'] == row.get('invokeruid')), None)
-                text = row.get('msg', '').strip()
+                text = chat_command(row.get('msg', ''))
                 if not client:
                     continue
                 uid = client['uid']
